@@ -42,6 +42,16 @@ trait ParserDataTrait
                 'params'   => ['command' => ['/usr/bin/phalcon', 'arg1', 'arg2', 'arg3']],
                 'expected' => [0 => 'arg1', 1 => 'arg2', 2 => 'arg3'],
             ],
+            // --name '': an empty value, with no warning
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '--name', '']],
+                'expected' => ['name' => ''],
+            ],
+            // -n '': an empty value, with no warning
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '-n', '']],
+                'expected' => ['n' => ''],
+            ],
             // plain-arg --foo --bar=baz --funny=spam=eggs --also-funny=spam=eggs 'plain arg 2'
             // -abc -k=value 'plain arg 3' --s=original --s=overwrite --s
             [
