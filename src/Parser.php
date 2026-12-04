@@ -183,7 +183,7 @@ final class Parser
                 }
 
                 $key = $this->stripSlashes($argv[$i]);
-                if (!$this->isFlag($key) && $i + 1 < $j && $argv[$i + 1][0] !== '-') {// --foo value
+                if (!$this->isFlag($key) && $i + 1 < $j && !str_starts_with($argv[$i + 1], '-')) {// --foo value
                     $this->parsedCommands[$key] = $argv[$i + 1];
                     $i++;
                     continue;
@@ -200,7 +200,7 @@ final class Parser
 
                 // -a value1 -abc value2 -abc
                 // A flag letter is true. The other letters take the value.
-                $hasNextElementDash = !($i + 1 < $j && $argv[$i + 1][0] !== '-');
+                $hasNextElementDash = !($i + 1 < $j && !str_starts_with($argv[$i + 1], '-'));
                 $chars              = str_split(substr($argv[$i], 1));
                 $takesValue         = !$hasNextElementDash && array_diff($chars, $this->flags) !== [];
                 foreach ($chars as $char) {
