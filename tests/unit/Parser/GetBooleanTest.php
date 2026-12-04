@@ -6,6 +6,7 @@ namespace Phalcon\Cop\Tests\Unit\Parser;
 
 use Phalcon\Cop\Parser;
 use Phalcon\Cop\Tests\Support\Traits\ParserDataTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 
@@ -60,10 +61,9 @@ final class GetBooleanTest extends TestCase
     }
 
     /**
-     * @dataProvider booleanProvider
-     *
      * @param array{key: string, default: bool, argv: array<int, string>} $params
      */
+    #[DataProvider('booleanProvider')]
     public function testTransformsRecognizedValues(array $params, bool $expected): void
     {
         $this->parser->parse($params['argv']);

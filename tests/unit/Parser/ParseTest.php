@@ -6,6 +6,7 @@ namespace Phalcon\Cop\Tests\Unit\Parser;
 
 use Phalcon\Cop\Parser;
 use Phalcon\Cop\Tests\Support\Traits\ParserDataTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class ParseTest extends TestCase
@@ -36,11 +37,10 @@ final class ParseTest extends TestCase
     }
 
     /**
-     * @dataProvider parseProvider
-     *
      * @param array{command: array<int, string>} $params
      * @param array<array-key, mixed>            $expected
      */
+    #[DataProvider('parseProvider')]
     public function testParsesCliCommand(array $params, array $expected): void
     {
         $this->assertSame($expected, $this->parser->parse($params['command']));
