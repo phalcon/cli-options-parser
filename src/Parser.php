@@ -88,6 +88,24 @@ final class Parser
     }
 
     /**
+     * Get string from parsed parameters.
+     *
+     * An option with no value gives the default.
+     *
+     * @param string|int $key     The parameter's "key"
+     * @param string     $default A default value in case the key is not set
+     *                            or the option has no value
+     *
+     * @return string
+     */
+    public function getString(int|string $key, string $default = ''): string
+    {
+        $value = $this->get($key);
+
+        return is_string($value) ? $value : $default;
+    }
+
+    /**
      * Check if parsed parameters has param.
      *
      * @param string|int $key The parameter's "key"

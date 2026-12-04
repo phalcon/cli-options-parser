@@ -13,6 +13,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Added
 
 - `Phalcon\Cop\Parser::parse()` has a second parameter, `$flags`: the names of the options that take no value. A flag is `true`, and the next token becomes a positional argument. For example, `parse(['app', '--dev', 'build'], ['dev'])` gives `['dev' => true, 0 => 'build']`. [#60](https://github.com/phalcon/cli-options-parser/issues/60)
+- `Phalcon\Cop\Parser::getString(int|string $key, string $default = ''): string` returns a value as a string. A missing key, or an option with no value, gives `$default`. [#62](https://github.com/phalcon/cli-options-parser/issues/62)
 - Mutation tests with Infection, at MSI 100%. [#58](https://github.com/phalcon/cli-options-parser/issues/58)
 
 ### Fixed
