@@ -121,6 +121,7 @@ PHP_VERSION=8.3 docker compose up -d --build  # PHP 8.3
 | `composer cs-fixer` | PHP CS Fixer (dry-run) |
 | `composer cs-fixer-fix` | Apply PHP CS Fixer |
 | `composer analyze` | PHPStan static analysis (level max) |
+| `composer infection` | Mutation tests (Infection, MSI 100%) |
 | `composer test` | Unit tests (PHPUnit) |
 | `composer test-coverage` | Tests + Clover coverage (`tests/_output/coverage.xml`) |
 
