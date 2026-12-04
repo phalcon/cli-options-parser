@@ -10,7 +10,7 @@ Command line arguments/options parser.
 
 ## Requirements
 
-* PHP >= 8.0
+* PHP >= 8.3
 
 ## Installation
 
@@ -105,11 +105,11 @@ docker compose exec app composer test
 ### Choosing the PHP version
 
 The image is built for one PHP version at a time via the `PHP_VERSION` build arg (default `8.4`;
-supported `8.0`–`8.4`). Because it is a **build** arg, changing it requires a rebuild:
+supported `8.3`–`8.6`). Because it is a **build** arg, changing it requires a rebuild:
 
 ```bash
 docker compose up -d --build                  # PHP 8.4 (default)
-PHP_VERSION=8.0 docker compose up -d --build  # PHP 8.0
+PHP_VERSION=8.3 docker compose up -d --build  # PHP 8.3
 ```
 
 ### Composer scripts
