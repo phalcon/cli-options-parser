@@ -18,7 +18,7 @@ namespace Phalcon\Cop;
  *
  * @package Phalcon\Cop
  */
-class Parser
+final class Parser
 {
     /** @var array<array-key, mixed> */
     private array $parsedCommands = [];
@@ -120,7 +120,7 @@ class Parser
      *
      * @return array<int, string>
      */
-    protected function getArgvFromServer(): array
+    private function getArgvFromServer(): array
     {
         /** @var array<int, string> $argv */
         $argv = empty($_SERVER['argv']) ? [] : $_SERVER['argv'];
@@ -134,7 +134,7 @@ class Parser
      *
      * @return array<string, string>
      */
-    protected function getParamWithEqual(string $arg, int $eqPos): array
+    private function getParamWithEqual(string $arg, int $eqPos): array
     {
         $out       = [];
         $key       = $this->stripSlashes(substr($arg, 0, $eqPos));
@@ -150,7 +150,7 @@ class Parser
      *
      * @return array<array-key, mixed>
      */
-    protected function handleArguments(array $argv): array
+    private function handleArguments(array $argv): array
     {
         $count = count($argv);
         for ($i = 0, $j = $count; $i < $j; $i++) {
@@ -203,7 +203,7 @@ class Parser
      *
      * @return bool
      */
-    protected function parseAndMergeCommandWithEqualSign(string $command): bool
+    private function parseAndMergeCommandWithEqualSign(string $command): bool
     {
         $eqPos = strpos($command, '=');
 
@@ -226,7 +226,7 @@ class Parser
      *
      * @return string
      */
-    protected function stripSlashes(string $argument): string
+    private function stripSlashes(string $argument): string
     {
         if (!str_starts_with($argument, '-')) {
             return $argument;
