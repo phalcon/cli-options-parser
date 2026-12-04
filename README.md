@@ -38,6 +38,10 @@ $parser->getBoolean('foo');
 
 // Get param `foo` or return TRUE as a default value
 $parser->getBoolean('foo', true);
+
+// Get param `out` as a string. A missing option, or an option with no
+// value (`--out`), returns the default value
+$parser->getString('out', 'output.txt');
 ```
 
 ### Examples
