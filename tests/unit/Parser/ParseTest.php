@@ -29,6 +29,16 @@ final class ParseTest extends TestCase
         $_SERVER['argv'] = $this->serverArgvBackup;
     }
 
+    public function testFlagsDoNotPersistBetweenCalls(): void
+    {
+        $this->parser->parse(['/usr/bin/phalcon', '--dev', 'build'], ['dev']);
+
+        $this->assertSame(
+            ['dev' => 'build'],
+            $this->parser->parse(['/usr/bin/phalcon', '--dev', 'build'])
+        );
+    }
+
     public function testParsesArgvFromServerWhenNoArgumentGiven(): void
     {
         $_SERVER['argv'] = ['script.php', 'arg1', 'arg2', 'arg3'];
@@ -44,6 +54,16 @@ final class ParseTest extends TestCase
     public function testParsesCliCommand(array $params, array $expected): void
     {
         $this->assertSame($expected, $this->parser->parse($params['command']));
+    }
+
+    /**
+     * @param array{command: array<int, string>, flags: array<int, string>} $params
+     * @param array<array-key, mixed>                                       $expected
+     */
+    #[DataProvider('flagsProvider')]
+    public function testParsesCliCommandWithFlags(array $params, array $expected): void
+    {
+        $this->assertSame($expected, $this->parser->parse($params['command'], $params['flags']));
     }
 
     public function testParsesSingleDashClusterAsLastToken(): void
