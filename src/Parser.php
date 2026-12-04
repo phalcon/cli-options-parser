@@ -20,6 +20,9 @@ namespace Phalcon\Cop;
  */
 final class Parser
 {
+    /** @var array<int, string> */
+    private array $flags = [];
+
     /** @var array<array-key, mixed> */
     private array $parsedCommands = [];
 
@@ -99,17 +102,20 @@ final class Parser
     /**
      * Parse console input.
      *
-     * @param array<int, string> $argv Arguments to parse. Defaults to empty array
+     * @param array<int, string> $argv  Arguments to parse. Defaults to empty array
+     * @param array<int, string> $flags Names of the options that take no value,
+     *                                  without dashes. Only for this call
      *
      * @return array<array-key, mixed>
      */
-    public function parse(array $argv = []): array
+    public function parse(array $argv = [], array $flags = []): array
     {
         if (empty($argv)) {
             $argv = $this->getArgvFromServer();
         }
 
         array_shift($argv);
+        $this->flags          = $flags;
         $this->parsedCommands = [];
 
         return $this->handleArguments($argv);
@@ -159,7 +165,7 @@ final class Parser
                 }
 
                 $key = $this->stripSlashes($argv[$i]);
-                if ($i + 1 < $j && $argv[$i + 1][0] !== '-') {// --foo value
+                if (!$this->isFlag($key) && $i + 1 < $j && $argv[$i + 1][0] !== '-') {// --foo value
                     $this->parsedCommands[$key] = $argv[$i + 1];
                     $i++;
                     continue;
@@ -175,14 +181,17 @@ final class Parser
                 }
 
                 // -a value1 -abc value2 -abc
+                // A flag letter is true. The other letters take the value.
                 $hasNextElementDash = !($i + 1 < $j && $argv[$i + 1][0] !== '-');
-                foreach (str_split(substr($argv[$i], 1)) as $char) {
-                    $this->parsedCommands[$char] = $hasNextElementDash
-                        ? true
-                        : $argv[$i + 1];
+                $chars              = str_split(substr($argv[$i], 1));
+                $takesValue         = !$hasNextElementDash && array_diff($chars, $this->flags) !== [];
+                foreach ($chars as $char) {
+                    $this->parsedCommands[$char] = $takesValue && !$this->isFlag($char)
+                        ? $argv[$i + 1]
+                        : true;
                 }
 
-                if (!$hasNextElementDash) {// -a value1 -abc value2
+                if ($takesValue) {// -a value1 -abc value2
                     $i++;
                 }
                 continue;
@@ -192,6 +201,18 @@ final class Parser
         }
 
         return $this->parsedCommands;
+    }
+
+    /**
+     * Check if an option takes no value.
+     *
+     * @param string $key The option name, without dashes
+     *
+     * @return bool
+     */
+    private function isFlag(string $key): bool
+    {
+        return in_array($key, $this->flags, true);
     }
 
     /**
