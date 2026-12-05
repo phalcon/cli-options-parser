@@ -4,3 +4,14 @@ tests/_output/*
 !tests/_output/.gitignore
 .env
 .phpunit.result.cache
+docs/node_modules/
+docs/dist/
+docs/.astro/
+docs/.nimbus/
+docs/.tmp/
+docs/src/components.ts
+docs/src/content.config.ts
+docs/src/versions.generated.mjs
+docs/src/pages/
+docs/src/content/docs-*/changelog.md
+/.pnpm-store/
