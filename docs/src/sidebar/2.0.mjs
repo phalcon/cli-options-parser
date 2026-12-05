@@ -7,12 +7,24 @@ export default [
       {
         "label": "Introduction",
         "link": "/2.0/introduction"
+      },
+      {
+        "label": "Installation",
+        "link": "/2.0/installation"
       }
     ]
   },
   {
     "label": "Reference",
     "items": [
+      {
+        "label": "Usage",
+        "link": "/2.0/usage"
+      },
+      {
+        "label": "Examples",
+        "link": "/2.0/examples"
+      },
       {
         "label": "Changelog",
         "link": "/2.0/changelog"
