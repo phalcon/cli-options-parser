@@ -1,0 +1,28 @@
+# The documentation site: the shared docs workflow of phalcon/assets builds,
+# checks and publishes it. The pin is the commit of the kit tag in the comment,
+# the same version as docs/package.json (`docs-kit test` checks it).
+name: Documentation
+
+on:
+  push:
+    branches:
+      - master
+    paths: ['docs/**', '.github/workflows/docs.yml', 'CHANGELOG.md']
+  pull_request:
+    paths: ['docs/**', '.github/workflows/docs.yml', 'CHANGELOG.md']
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    uses: phalcon/assets/.github/workflows/docs-site.yml@1897144231b73a1c44f760786c6063b1c3136a7f # kit-v2.0.0
+    with:
+      node-version: 26
