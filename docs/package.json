@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@11.29.0",
   "config": {
     "port": "4324"
   },
@@ -15,6 +15,6 @@
     "lint:docs": "docs-kit nimbus lint"
   },
   "dependencies": {
-    "@phalcon/docs-kit": "github:phalcon/assets#kit-v1.0.0&path:/docs-kit"
+    "@phalcon/docs-kit": "github:phalcon/assets#kit-v1.1.0&path:/docs-kit"
   }
 }
