@@ -1,0 +1,9 @@
+# 1.3
+
+## Pages
+
+- [Changelog](https://cop.phalcon.io/1.3/changelog/index.md) — The changes of each release of Phalcon Cop 1.3.
+- [Examples](https://cop.phalcon.io/1.3/examples/index.md) — Command lines, and the arrays that the parser returns for them.
+- [Installation](https://cop.phalcon.io/1.3/installation/index.md) — The requirements of version 1.3, and how to install it with Composer.
+- [Introduction](https://cop.phalcon.io/1.3/introduction/index.md) — What Phalcon CLI Options Parser does.
+- [Usage](https://cop.phalcon.io/1.3/usage/index.md) — How to parse a command line, and the public methods of the parser.
