@@ -30,7 +30,7 @@ export const CARD = {
   kicker: "Phalcon · CLI Options Parser",
   pills: ["cop.phalcon.io"],
   text: "The documentation of Phalcon CLI Options Parser.",
-  title: "cli-options-parser",
+  title: "cop",
   tagline: "arguments and options, parsed.",
 };
 
