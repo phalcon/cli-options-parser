@@ -67,6 +67,7 @@
     "archive": {
         "exclude": [
             "/.github",
+            "/docs",
             "/resources",
             "/tests",
             "docker-compose.yml"
