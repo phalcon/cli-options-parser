@@ -8,6 +8,8 @@
 
 Command line arguments/options parser.
 
+The documentation is at <https://cop.phalcon.io>.
+
 ## Requirements
 
 * PHP >= 8.3

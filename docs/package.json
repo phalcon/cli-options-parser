@@ -1,0 +1,20 @@
+{
+  "name": "phalcon-cli-options-parser-docs",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.29.0",
+  "config": {
+    "port": "4324"
+  },
+  "scripts": {
+    "dev": "docs-kit register && docs-kit changelog && docs-kit astro dev",
+    "build": "docs-kit register && docs-kit changelog && docs-kit astro build",
+    "typecheck": "docs-kit register && docs-kit astro check",
+    "test": "docs-kit register && docs-kit test",
+    "lint:docs": "docs-kit nimbus lint"
+  },
+  "dependencies": {
+    "@phalcon/docs-kit": "https://github.com/phalcon/assets/releases/download/kit-v2.0.0/phalcon-docs-kit-2.0.0.tgz"
+  }
+}
