@@ -15,6 +15,10 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Code analysis with Codacy.
 - Badges in the README.
 
+### Removed
+
+- The protected method `Parser::getCoalescingDefault()`.
+
 ## [1.3.0](https://github.com/phalcon/cli-options-parser/releases/tag/v1.3.0) (2021-08-03)
 
 ### Changed
@@ -37,6 +41,11 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ## [1.2.0](https://github.com/phalcon/cli-options-parser/releases/tag/v1.2.0) (2019-10-27)
 
+### Changed
+
+- The maximum PHP version is 7.4.
+- The protected method `Parser::getCoalescingDefaul()` is renamed to `Parser::getCoalescingDefault()`.
+
 ### Added
 
 - `Parser::has()` and `Parser::get()`. [#12](https://github.com/phalcon/cli-options-parser/pull/12)
@@ -47,7 +56,11 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Changed
 
 - The Phalcon extension is not required.
-- An empty input does not throw an exception. The class `Phalcon\Cop\Exception` is removed.
+- An empty input does not throw an exception.
+
+### Removed
+
+- The class `Phalcon\Cop\Exception`.
 
 ## [1.0.0](https://github.com/phalcon/cli-options-parser/releases/tag/v1.0.0) (2018-04-18)
 
