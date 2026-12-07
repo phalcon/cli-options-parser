@@ -2,7 +2,7 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog][keep_a_changelog] and this project adheres to [Semantic Versioning][semantic_versioning].
 
-## [3.0.0](https://github.com/phalcon/cli-options-parser/releases/tag/v3.0.0) (unreleased)
+## [3.0.0](https://github.com/phalcon/cli-options-parser/releases/tag/v3.0.0) (2026-12-07)
 
 ### Changed
 
@@ -19,8 +19,6 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Fixed
 
 - An empty argument after an option (`--name ''` or `-n ''`) no longer gives the PHP warning `Uninitialized string offset 0`. The value is an empty string, as before. [#66](https://github.com/phalcon/cli-options-parser/issues/66)
-
-### Removed
 
 ### Upgrade Notes
 
