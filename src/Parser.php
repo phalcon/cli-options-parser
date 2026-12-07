@@ -18,8 +18,11 @@ namespace Phalcon\Cop;
  *
  * @package Phalcon\Cop
  */
-class Parser
+final class Parser
 {
+    /** @var array<int, string> */
+    private array $flags = [];
+
     /** @var array<array-key, mixed> */
     private array $parsedCommands = [];
 
@@ -85,6 +88,24 @@ class Parser
     }
 
     /**
+     * Get string from parsed parameters.
+     *
+     * An option with no value gives the default.
+     *
+     * @param string|int $key     The parameter's "key"
+     * @param string     $default A default value in case the key is not set
+     *                            or the option has no value
+     *
+     * @return string
+     */
+    public function getString(int|string $key, string $default = ''): string
+    {
+        $value = $this->get($key);
+
+        return is_string($value) ? $value : $default;
+    }
+
+    /**
      * Check if parsed parameters has param.
      *
      * @param string|int $key The parameter's "key"
@@ -99,17 +120,20 @@ class Parser
     /**
      * Parse console input.
      *
-     * @param array<int, string> $argv Arguments to parse. Defaults to empty array
+     * @param array<int, string> $argv  Arguments to parse. Defaults to empty array
+     * @param array<int, string> $flags Names of the options that take no value,
+     *                                  without dashes. Only for this call
      *
      * @return array<array-key, mixed>
      */
-    public function parse(array $argv = []): array
+    public function parse(array $argv = [], array $flags = []): array
     {
         if (empty($argv)) {
             $argv = $this->getArgvFromServer();
         }
 
         array_shift($argv);
+        $this->flags          = $flags;
         $this->parsedCommands = [];
 
         return $this->handleArguments($argv);
@@ -120,7 +144,7 @@ class Parser
      *
      * @return array<int, string>
      */
-    protected function getArgvFromServer(): array
+    private function getArgvFromServer(): array
     {
         /** @var array<int, string> $argv */
         $argv = empty($_SERVER['argv']) ? [] : $_SERVER['argv'];
@@ -134,13 +158,11 @@ class Parser
      *
      * @return array<string, string>
      */
-    protected function getParamWithEqual(string $arg, int $eqPos): array
+    private function getParamWithEqual(string $arg, int $eqPos): array
     {
-        $out       = [];
-        $key       = $this->stripSlashes(substr($arg, 0, $eqPos));
-        $out[$key] = substr($arg, $eqPos + 1);
+        $key = $this->stripSlashes(substr($arg, 0, $eqPos));
 
-        return $out;
+        return [$key => substr($arg, $eqPos + 1)];
     }
 
     /**
@@ -150,50 +172,100 @@ class Parser
      *
      * @return array<array-key, mixed>
      */
-    protected function handleArguments(array $argv): array
+    private function handleArguments(array $argv): array
     {
-        $count = count($argv);
-        for ($i = 0, $j = $count; $i < $j; $i++) {
-            // --foo --bar=baz
-            if (str_starts_with($argv[$i], '--')) {
-                if ($this->parseAndMergeCommandWithEqualSign($argv[$i])) {// --bar=baz
-                    continue;
-                }
+        $count    = count($argv);
+        $position = 0;
+        while ($position < $count) {
+            $argument = $argv[$position];
+            $next     = $argv[$position + 1] ?? null;
+            $value    = $next === null || str_starts_with($next, '-') ? null : $next;
 
-                $key = $this->stripSlashes($argv[$i]);
-                if ($i + 1 < $j && $argv[$i + 1][0] !== '-') {// --foo value
-                    $this->parsedCommands[$key] = $argv[$i + 1];
-                    $i++;
-                    continue;
-                }
-                $this->parsedCommands[$key] = $this->parsedCommands[$key] ?? true; // --foo
-                continue;
-            }
-
-            // -k=value -abc
-            if (str_starts_with($argv[$i], '-')) {
-                if ($this->parseAndMergeCommandWithEqualSign($argv[$i])) {// -k=value
-                    continue;
-                }
-
-                // -a value1 -abc value2 -abc
-                $hasNextElementDash = !($i + 1 < $j && $argv[$i + 1][0] !== '-');
-                foreach (str_split(substr($argv[$i], 1)) as $char) {
-                    $this->parsedCommands[$char] = $hasNextElementDash
-                        ? true
-                        : $argv[$i + 1];
-                }
-
-                if (!$hasNextElementDash) {// -a value1 -abc value2
-                    $i++;
-                }
-                continue;
-            }
-
-            $this->parsedCommands[] = $argv[$i];
+            $position += match (true) {
+                str_starts_with($argument, '--') => $this->handleLongOption($argument, $value),
+                str_starts_with($argument, '-')  => $this->handleShortOptions($argument, $value),
+                default                          => $this->handlePositional($argument),
+            };
         }
 
         return $this->parsedCommands;
+    }
+
+    /**
+     * Handle a long option: --foo, --foo value, --foo=bar
+     *
+     * @param string      $argument The option
+     * @param string|null $value    The next argument, if it is not an option
+     *
+     * @return int The number of arguments used
+     */
+    private function handleLongOption(string $argument, ?string $value): int
+    {
+        if ($this->parseAndMergeCommandWithEqualSign($argument)) {// --foo=bar
+            return 1;
+        }
+
+        $key = $this->stripSlashes($argument);
+        if ($value !== null && !$this->isFlag($key)) {// --foo value
+            $this->parsedCommands[$key] = $value;
+
+            return 2;
+        }
+
+        $this->parsedCommands[$key] = $this->parsedCommands[$key] ?? true; // --foo
+
+        return 1;
+    }
+
+    /**
+     * Handle a positional argument
+     *
+     * @param string $argument The argument
+     *
+     * @return int The number of arguments used
+     */
+    private function handlePositional(string $argument): int
+    {
+        $this->parsedCommands[] = $argument;
+
+        return 1;
+    }
+
+    /**
+     * Handle short options: -k=value, -abc, -abc value
+     *
+     * A flag letter is true. The other letters take the value.
+     *
+     * @param string      $argument The options
+     * @param string|null $value    The next argument, if it is not an option
+     *
+     * @return int The number of arguments used
+     */
+    private function handleShortOptions(string $argument, ?string $value): int
+    {
+        if ($this->parseAndMergeCommandWithEqualSign($argument)) {// -k=value
+            return 1;
+        }
+
+        $letters    = str_split(substr($argument, 1));
+        $takesValue = $value !== null && array_diff($letters, $this->flags) !== [];
+        foreach ($letters as $letter) {
+            $this->parsedCommands[$letter] = $takesValue && !$this->isFlag($letter) ? $value : true;
+        }
+
+        return $takesValue ? 2 : 1;
+    }
+
+    /**
+     * Check if an option takes no value.
+     *
+     * @param string $key The option name, without dashes
+     *
+     * @return bool
+     */
+    private function isFlag(string $key): bool
+    {
+        return in_array($key, $this->flags, true);
     }
 
     /**
@@ -203,7 +275,7 @@ class Parser
      *
      * @return bool
      */
-    protected function parseAndMergeCommandWithEqualSign(string $command): bool
+    private function parseAndMergeCommandWithEqualSign(string $command): bool
     {
         $eqPos = strpos($command, '=');
 
@@ -226,7 +298,7 @@ class Parser
      *
      * @return string
      */
-    protected function stripSlashes(string $argument): string
+    private function stripSlashes(string $argument): string
     {
         if (!str_starts_with($argument, '-')) {
             return $argument;

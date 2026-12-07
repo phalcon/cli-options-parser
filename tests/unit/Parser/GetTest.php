@@ -6,6 +6,7 @@ namespace Phalcon\Cop\Tests\Unit\Parser;
 
 use Phalcon\Cop\Parser;
 use Phalcon\Cop\Tests\Support\Traits\ParserDataTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -46,11 +47,10 @@ final class GetTest extends TestCase
     }
 
     /**
-     * @dataProvider parseProvider
-     *
      * @param array{command: array<int, string>} $params
      * @param array<array-key, mixed>            $expected
      */
+    #[DataProvider('parseProvider')]
     public function testReturnsValueWhenParamExists(array $params, array $expected): void
     {
         $this->parser->parse($params['command']);
