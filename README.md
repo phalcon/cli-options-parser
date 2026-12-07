@@ -12,7 +12,7 @@ The documentation is at <https://cop.phalcon.io>.
 
 ## Requirements
 
-* PHP >= 8.0
+* PHP >= 8.3
 
 ## Installation
 
@@ -40,6 +40,10 @@ $parser->getBoolean('foo');
 
 // Get param `foo` or return TRUE as a default value
 $parser->getBoolean('foo', true);
+
+// Get param `out` as a string. A missing option, or an option with no
+// value (`--out`), returns the default value
+$parser->getString('out', 'output.txt');
 ```
 
 ### Examples
@@ -88,6 +92,24 @@ php test.php arg1 arg2 arg3
 ]
 ```
 
+### Flags
+
+An option uses the next token as its value when that token does not start with `-`. A flag is an option
+that takes no value. Give the flag names, without dashes, in the second parameter of `parse()`. The flags
+apply only to that call.
+
+```php
+// php test.php --dev build
+$parser->parse($argv);          // ['dev' => 'build']
+$parser->parse($argv, ['dev']); // ['dev' => true, 0 => 'build']
+
+// php test.php -vo out.txt
+$parser->parse($argv);          // ['v' => 'out.txt', 'o' => 'out.txt']
+$parser->parse($argv, ['v']);   // ['v' => true, 'o' => 'out.txt']
+```
+
+An option with an equal sign keeps its value, also when it is a flag: `--dev=yes` gives `['dev' => 'yes']`.
+
 ## Development
 
 The repository ships a Docker setup for local development and testing. You only need Docker +
@@ -107,11 +129,11 @@ docker compose exec app composer test
 ### Choosing the PHP version
 
 The image is built for one PHP version at a time via the `PHP_VERSION` build arg (default `8.4`;
-supported `8.0`–`8.4`). Because it is a **build** arg, changing it requires a rebuild:
+supported `8.3`–`8.6`). Because it is a **build** arg, changing it requires a rebuild:
 
 ```bash
 docker compose up -d --build                  # PHP 8.4 (default)
-PHP_VERSION=8.0 docker compose up -d --build  # PHP 8.0
+PHP_VERSION=8.3 docker compose up -d --build  # PHP 8.3
 ```
 
 ### Composer scripts
@@ -123,6 +145,7 @@ PHP_VERSION=8.0 docker compose up -d --build  # PHP 8.0
 | `composer cs-fixer` | PHP CS Fixer (dry-run) |
 | `composer cs-fixer-fix` | Apply PHP CS Fixer |
 | `composer analyze` | PHPStan static analysis (level max) |
+| `composer infection` | Mutation tests (Infection, MSI 100%) |
 | `composer test` | Unit tests (PHPUnit) |
 | `composer test-coverage` | Tests + Clover coverage (`tests/_output/coverage.xml`) |
 

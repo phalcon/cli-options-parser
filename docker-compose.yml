@@ -9,6 +9,10 @@ services:
         GID: ${GID:-1000}
     container_name: ${PROJECT_PREFIX:-cli-options-parser}-app
     hostname: ${PROJECT_PREFIX:-cli-options-parser}-app
+    # A PHP crash (for example, an Infection mutant with no end of recursion)
+    # must not write a core file into the repository.
+    ulimits:
+      core: 0
     working_dir: /srv
     volumes:
       - .:/srv

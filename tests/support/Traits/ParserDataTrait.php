@@ -42,6 +42,16 @@ trait ParserDataTrait
                 'params'   => ['command' => ['/usr/bin/phalcon', 'arg1', 'arg2', 'arg3']],
                 'expected' => [0 => 'arg1', 1 => 'arg2', 2 => 'arg3'],
             ],
+            // --name '': an empty value, with no warning
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '--name', '']],
+                'expected' => ['name' => ''],
+            ],
+            // -n '': an empty value, with no warning
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '-n', '']],
+                'expected' => ['n' => ''],
+            ],
             // plain-arg --foo --bar=baz --funny=spam=eggs --also-funny=spam=eggs 'plain arg 2'
             // -abc -k=value 'plain arg 3' --s=original --s=overwrite --s
             [
@@ -100,6 +110,50 @@ trait ParserDataTrait
             ['params' => ['key' => 'key11', 'default' => false, 'argv' => ['/usr/bin/phalcon', '--key11']], 'expected' => true],
             // querying an absent key returns the default
             ['params' => ['key' => 'key13', 'default' => false, 'argv' => ['/usr/bin/phalcon', '--key12']], 'expected' => false],
+        ];
+    }
+
+    /**
+     * @return array<int, array{params: array{command: array<int, string>, flags: array<int, string>}, expected: array<array-key, mixed>}>
+     */
+    public static function flagsProvider(): array
+    {
+        return [
+            // --dev build: "dev" is a flag, "build" is a positional argument
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '--dev', 'build'], 'flags' => ['dev']],
+                'expected' => ['dev' => true, 0 => 'build'],
+            ],
+            // --dev as the last token
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '--dev'], 'flags' => ['dev']],
+                'expected' => ['dev' => true],
+            ],
+            // --dev=yes: a value with an equal sign stays
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '--dev=yes'], 'flags' => ['dev']],
+                'expected' => ['dev' => 'yes'],
+            ],
+            // --out file: "out" is not a flag
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '--out', 'file'], 'flags' => ['dev']],
+                'expected' => ['out' => 'file'],
+            ],
+            // -vq file: all letters are flags, "file" is a positional argument
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '-vq', 'file'], 'flags' => ['v', 'q']],
+                'expected' => ['v' => true, 'q' => true, 0 => 'file'],
+            ],
+            // -vo out: "v" is a flag, "o" takes the value
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '-vo', 'out'], 'flags' => ['v']],
+                'expected' => ['v' => true, 'o' => 'out'],
+            ],
+            // -ov out: the flag is the last letter
+            [
+                'params'   => ['command' => ['/usr/bin/phalcon', '-ov', 'out'], 'flags' => ['v']],
+                'expected' => ['o' => 'out', 'v' => true],
+            ],
         ];
     }
 }

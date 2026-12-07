@@ -29,12 +29,18 @@ EOT
 COPY --from=composer/composer:2 /usr/bin/composer /usr/bin/composer
 
 # pcov for line/branch coverage.
-RUN <<EOT
+# PIE installs and enables pcov. It is only available during this step.
+RUN --mount=type=bind,from=ghcr.io/php/pie:1-bin,source=/pie,target=/usr/local/bin/pie <<EOT
 set -eux
 apt-get update -y
 apt-get install -yq --no-install-recommends ${PHPIZE_DEPS}
-pecl install pcov
-docker-php-ext-enable pcov
+if php -r 'exit(PHP_VERSION_ID < 80600 ? 0 : 1);'; then
+    pie install --no-cache pecl/pcov
+else
+    # The pcov release does not compile on PHP 8.6. Use the development
+    # branch until there is a release that supports PHP 8.6.
+    pie install --no-cache pecl/pcov:dev-develop
+fi
 apt-get clean -y
 rm -rf /var/lib/apt/lists/*
 EOT
