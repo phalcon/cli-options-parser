@@ -19,3 +19,6 @@ publicHoistPattern:
   - "@iconify-json/*"
   - clsx
   - tailwind-merge
+# nimbus-docs pins cross-spawn 7.0.6, which has known advisories. 7.1.1 has the fix.
+overrides:
+  cross-spawn: ^7.1.1
