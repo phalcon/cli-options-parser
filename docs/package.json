@@ -15,6 +15,6 @@
     "lint:docs": "docs-kit nimbus lint"
   },
   "dependencies": {
-    "@phalcon/docs-kit": "https://github.com/phalcon/assets/releases/download/kit-v2.1.1/phalcon-docs-kit-2.1.1.tgz"
+    "@phalcon/docs-kit": "https://github.com/phalcon/assets/releases/download/kit-v2.1.3/phalcon-docs-kit-2.1.3.tgz"
   }
 }
