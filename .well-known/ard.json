@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Phalcon Cop",
+    "identifier": "https://cop.phalcon.io/",
+    "documentationUrl": "https://cop.phalcon.io/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:cop.phalcon.io:docs:index",
+      "displayName": "Phalcon Cop documentation index",
+      "type": "text/plain",
+      "url": "https://cop.phalcon.io/llms.txt",
+      "representativeQueries": [
+        "Find the Phalcon Cop documentation",
+        "List topics covered by Phalcon Cop"
+      ]
+    },
+    {
+      "identifier": "urn:air:cop.phalcon.io:docs:home",
+      "displayName": "Phalcon Cop overview",
+      "type": "text/markdown",
+      "url": "https://cop.phalcon.io/index.md",
+      "representativeQueries": [
+        "Get started with Phalcon Cop",
+        "Read an overview of Phalcon Cop"
+      ]
+    }
+  ]
+}
