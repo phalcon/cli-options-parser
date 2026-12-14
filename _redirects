@@ -1,0 +1,4 @@
+/          /3.0/introduction  301
+/latest    /3.0/introduction  301
+/latest/   /3.0/introduction  301
+/latest/*  /3.0/:splat        301
